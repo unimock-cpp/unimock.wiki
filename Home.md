@@ -35,6 +35,9 @@ This wiki is currently under construction so until we have added a set of exampl
     {
        // Given:
        SpeakerMock speakerMock;
+       // Optional stub.
+       speakerMock.set( &ISpeaker::say,
+          []( const std::string& line ) { std::cout << line << std::endl; } );
 
        // When:
        broadcastMessage( speakerMock );
