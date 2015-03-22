@@ -33,10 +33,13 @@ This wiki is currently under construction so until we have added a set of exampl
 
     int main()
     {
+       // Given:
        SpeakerMock speakerMock;
 
+       // When:
        broadcastMessage( speakerMock );
 
+       // Then:
        auto resultSet = makeResultSet( speakerMock.find( &ISpeaker::say ) );
        require( resultSet.size() == 1 );
        require( resultSet.get<0, std::string>() == "Hello World!" );
