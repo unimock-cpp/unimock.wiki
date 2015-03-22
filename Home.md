@@ -39,7 +39,7 @@ This wiki is currently under construction so until we have added a set of exampl
 
        auto resultSet = makeResultSet( speakerMock.find( &ISpeaker::say ) );
        require( resultSet.size() == 1 );
-       require( resultSet.get<0, std::string> == "Hello World!" );
+       require( resultSet.get<0, std::string>() == "Hello World!" );
 
        return 0;
     }
