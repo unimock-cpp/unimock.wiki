@@ -6,7 +6,7 @@ This wiki is currently under construction so until we have added a set of exampl
 #include <string>
 #include <iostream>
 #include "unimock/Mock.hh"
-#include "unimock/ResultSet.hh"
+#include "unimock/ResultSetFactory.hh"
 
 class ISpeaker
 {
@@ -45,7 +45,7 @@ int main()
    broadcastMessage( speakerMock );
 
    // Then:
-   auto resultSet = makeResultSet( speakerMock.find( &ISpeaker::say ) );
+   auto resultSet = makeResultSet( speakerMock, &ISpeaker::say );
    require( resultSet.size() == 1 );
    require( resultSet.get<0, std::string>() == "Hello World!" );
 
