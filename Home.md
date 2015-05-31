@@ -38,7 +38,7 @@ int main()
    // Given:
    SpeakerMock speakerMock;
    // Optional stub.
-   speakerMock.set( &ISpeaker::say,
+   speakerMock.override( &ISpeaker::say,
       []( const std::string& line ) { std::cout << line << std::endl; } );
 
    // When:
