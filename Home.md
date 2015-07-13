@@ -27,7 +27,7 @@ void broadcastMessage( ISpeaker& speaker )
    speaker.say( "Hello World!" );
 }
 
-void require( bool condition )
+void ensure( bool condition )
 {
    if( !condition )
       std::cout << "Test failed!" << std::endl;
