@@ -46,8 +46,8 @@ int main()
 
    // Then:
    auto resultSet = makeResultSet( speakerMock, &ISpeaker::say );
-   require( resultSet.size() == 1 );
-   require( resultSet.get<0, std::string>() == "Hello World!" );
+   ensure( resultSet.size() == 1 );
+   ensure( resultSet.get<0, std::string>() == "Hello World!" );
 
    return 0;
 }
