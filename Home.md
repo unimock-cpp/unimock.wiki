@@ -18,7 +18,7 @@ public:
 class SpeakerMock : public unimock::Mock<ISpeaker>
 {
 public:
-   virtual void say( const std::string& line )
+   void say( const std::string& line ) override
       { call( &ISpeaker::say, line ); }
 };
 
